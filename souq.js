@@ -32,6 +32,7 @@ function shop(a) {
     <div class="window">${a.shots.map((s, i) => `<button type="button" data-big="${s}" aria-label="${t.enlarge}: ${a.name[lang]} ${i + 1}"><img src="shots/${s}.webp" alt="" loading="lazy" width="${a.game ? 915 : 540}" height="${a.game ? 412 : 1200}"></button>`).join('')}</div>
     <div class="counter">
       <p class="what">${a.text[lang]}</p>
+      <p class="what too" lang="${second}" dir="${second === 'ar' ? 'rtl' : 'ltr'}">${a.text[second]}</p>
       <dl><div><dt>${t.os}</dt><dd>${a.os[lang]}</dd></div><div><dt>${t.net}</dt><dd>${a.net[lang]}</dd></div><div><dt>${t.upd}</dt><dd>${day(newest)}</dd></div></dl>
       ${a.note || a.drawn ? `<p class="note">${a.note ? a.note[lang] : ''}${a.drawn ? ' ' + t.drawn : ''}</p>` : ''}
       <div class="buy">${a.files.map((f) => `<a class="get" href="${url(a, f)}"><b>${t.get}${f.os ? ` <bdi>${f.os}</bdi>` : ''}</b> <span>${size(f.bytes)}</span></a>`).join('')}</div>
@@ -45,7 +46,7 @@ function draw() {
   const t = T[lang], root = document.documentElement;
   root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
   $('#lang').textContent = t.other; $('#lang').lang = lang === 'ar' ? 'en' : 'ar';
-  $('#share').textContent = t.share; $('#lead').textContent = t.lead; $('#shut').textContent = t.close;
+  $('#share').textContent = t.share; $('#lead').textContent = t.lead; const o = lang === 'ar' ? 'en' : 'ar'; $('#lead2').textContent = T[o].lead; $('#lead2').lang = o; $('#lead2').dir = o === 'ar' ? 'rtl' : 'ltr'; $('#shut').textContent = t.close;
   $('#signs').setAttribute('aria-label', t.signs);
   $('#signs').innerHTML = APPS.map((a) => `<a href="#${a.id}"><img src="icons/${a.icon}.svg" alt="" width="72" height="72"><span>${a.name[lang]}</span></a>`).join('');
   $('#streets').innerHTML = STREETS.map((s) => `<section class="street ${s.id}"><div class="plate"><h2>${s.name[lang]}</h2><p>${s.text[lang]}</p></div>

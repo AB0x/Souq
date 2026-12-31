@@ -20,7 +20,8 @@ button{cursor:pointer;border:0;background:none}
 #lang{background:var(--paper);color:var(--ink)}
 h1{display:flex;justify-content:center;align-items:baseline;gap:.22em;font-size:clamp(5rem,17vw,13rem);line-height:1;color:var(--tomato);margin-top:.05em;direction:ltr}
 h1 span{text-shadow:.018em .018em 0 var(--paper),.045em .045em 0 var(--ink)}
-#lead{font-size:clamp(1.1rem,2vw,1.4rem);font-weight:600;line-height:1.5;max-width:34em;margin:.8rem auto 0;text-wrap:balance}
+#lead,#lead2{font-size:clamp(1.1rem,2vw,1.4rem);font-weight:600;line-height:1.5;max-width:34em;margin:.8rem auto 0;text-wrap:balance}
+#lead2{margin-top:.4rem;font-size:clamp(1rem,1.7vw,1.2rem)}
 #signs{display:flex;flex-wrap:wrap;justify-content:center;gap:0;max-width:1080px;margin:2rem auto 0}
 #signs a{align-content:start;width:calc(100%/6);display:grid;justify-items:center;text-decoration:none;font-weight:600;font-size:.85rem;line-height:1.25;padding-bottom:1.1rem;border-top:4px solid var(--ink)}
 #signs img{margin-top:18px;border:4px solid var(--ink);border-radius:14px;transform-origin:50% -18px}
@@ -57,6 +58,7 @@ h1 span{text-shadow:.018em .018em 0 var(--paper),.045em .045em 0 var(--ink)}
 .game .window img{aspect-ratio:915/412;border-radius:5px}
 .counter{display:flex;flex-direction:column;gap:1rem;background:var(--paper);color:var(--ink);padding:1.4rem 1.5rem 1.2rem;margin-inline:1.1rem;border-top:10px solid var(--stripe)}
 .what{font-weight:600;font-size:1.08rem;line-height:1.5}
+.too{padding-top:1rem;border-top:2px solid color-mix(in srgb,var(--stripe) 55%,var(--paper))}
 dl{display:grid;gap:.35rem;font-size:.93rem;line-height:1.45}
 dl div{display:grid;grid-template-columns:5.4rem 1fr;gap:.6rem}
 dt{opacity:.75}dd{font-weight:500}
