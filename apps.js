@@ -1,7 +1,8 @@
 // The shops. To add an app, copy one entry and add its icon and pictures.
 // files: tag "latest-release" means the repository's newest release; any other value is a fixed release tag that is rebuilt every time.
 // bytes and date are only shown until GitHub answers with the current ones.
-const APPS = [
+// hidden: true keeps a shop in this file but off the page.
+const ALL_APPS = [
   { id: 'adhkar', street: 'day', icon: 'adhkar', wall: '#0E4A33', stripe: '#E3C27A', repo: '-',
     name: { en: 'Adhkar', ar: 'أذكار' }, shots: ['adhkar-1', 'adhkar-2'],
     text: { en: 'Daily adhkar in clear, beautiful type, with every button under your right thumb.', ar: 'أذكار اليوم بخط واضح جميل، وكل الأزرار تحت إبهامك الأيمن.' },
@@ -28,7 +29,7 @@ const APPS = [
     net: { en: 'Optional. Works nearby without it', ar: 'اختياري، ويعمل عن قرب من دونه' },
     note: { en: 'Install it on both phones, and pair them before you split up.', ar: 'ثبّته على الجوالين، واربطهما قبل أن تتفرقوا.' },
     files: [{ tag: 'latest', file: 'Bearing.apk', bytes: 3468261, date: '2026-12-25' }] },
-  { id: 'taskstrip', street: 'day', icon: 'taskstrip', wall: '#1467B3', stripe: '#FFB74D', repo: 'TaskStrip', drawn: true,
+  { id: 'taskstrip', hidden: true, street: 'day', icon: 'taskstrip', wall: '#1467B3', stripe: '#FFB74D', repo: 'TaskStrip', drawn: true,
     name: { en: 'TaskStrip', ar: 'تاسك ستريب' }, shots: ['taskstrip-1', 'taskstrip-2'],
     text: { en: 'A checklist on your home screen, packed as tight as you like, with colours for what matters.', ar: 'قائمة مهام على شاشتك الرئيسية، متراصّة كما تحب، وبألوان لما يهمك.' },
     os: { en: 'Android 10 or newer', ar: 'أندرويد 10 أو أحدث' }, net: { en: 'Not needed', ar: 'لا يحتاجه' },
@@ -65,19 +66,21 @@ const APPS = [
     note: { en: 'Only clone the voice of someone who said yes.', ar: 'لا تستنسخ صوت أحد إلا بإذنه.' },
     files: [{ tag: 'latest-release', file: 'LocalMLSound.apk', bytes: 157155682, date: '2026-12-23' }] },
 
-  { id: 'riyadh2', street: 'night', icon: 'riyadh', wall: '#B3246B', stripe: '#FFC94A', repo: 'RiyadhTale', game: true,
+  { id: 'riyadh2', street: 'night', icon: 'riyadh', wall: '#B3246B', stripe: '#FFC94A', repo: 'RiyadhTale', game: true, by: { en: 'Made by Munir and Omar', ar: 'من صنع منير وعمر' },
     name: { en: 'Riyadh 2', ar: 'الرياض 2' }, shots: ['riyadh2'],
     text: { en: 'Drive, walk and explore Riyadh as Khalid. Follow his story, or just cruise Olaya Street and knock over palm trees.', ar: 'قُد وامشِ واستكشف الرياض مع خالد. تابع حكايته، أو تمشَّ في شارع العليا وأسقط النخيل.' },
     os: { en: 'Android 8 or newer', ar: 'أندرويد 8 أو أحدث' }, net: { en: 'Not needed', ar: 'لا تحتاجه' },
     note: { en: 'In Arabic. On an older phone, lower the graphics in the game’s settings.', ar: 'في الجوالات الأقدم خفّض جودة الرسوم من إعدادات اللعبة.' },
     files: [{ tag: 'latest-release', file: 'Riyadh2.apk', bytes: 29261904, date: '2026-12-20' }] },
-  { id: 'riyadh1', street: 'night', icon: 'riyadh', wall: '#1D6F7C', stripe: '#F2683C', repo: 'RiyadhTale', game: true,
+  { id: 'riyadh1', street: 'night', icon: 'riyadh', wall: '#1D6F7C', stripe: '#F2683C', repo: 'RiyadhTale', game: true, by: { en: 'Made by Munir and Omar', ar: 'من صنع منير وعمر' },
     name: { en: 'Riyadh, the original', ar: 'الرياض، الأصلية' }, shots: ['riyadh1'],
     text: { en: 'Where Khalid’s tale began: the first version of the game, in a much smaller download.', ar: 'من هنا بدأت حكاية خالد: النسخة الأولى من اللعبة، وبحجم أصغر بكثير.' },
     os: { en: 'Android 8 or newer', ar: 'أندرويد 8 أو أحدث' }, net: { en: 'Not needed', ar: 'لا تحتاجه' },
     note: { en: 'In Arabic. Both games can be installed together.', ar: 'يمكن تثبيت اللعبتين معًا.' },
     files: [{ tag: 'latest-release', file: 'RiyadhTale.apk', bytes: 1032580, date: '2026-12-20' }] },
 ];
+
+const APPS = ALL_APPS.filter((a) => !a.hidden);
 
 const STREETS = [
   { id: 'day', name: { en: 'Everyday Street', ar: 'شارع كل يوم' }, text: { en: 'Lists, papers and finding your friends', ar: 'قوائم وأوراق ولقاء الأصحاب' } },

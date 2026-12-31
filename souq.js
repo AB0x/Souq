@@ -33,6 +33,7 @@ function shop(a) {
     <div class="counter">
       <p class="what">${a.text[lang]}</p>
       <p class="what too" lang="${second}" dir="${second === 'ar' ? 'rtl' : 'ltr'}">${a.text[second]}</p>
+      ${a.by ? `<p class="by">${a.by[lang]}</p>` : ''}
       <dl><div><dt>${t.os}</dt><dd>${a.os[lang]}</dd></div><div><dt>${t.net}</dt><dd>${a.net[lang]}</dd></div><div><dt>${t.upd}</dt><dd>${day(newest)}</dd></div></dl>
       ${a.note || a.drawn ? `<p class="note">${a.note ? a.note[lang] : ''}${a.drawn ? ' ' + t.drawn : ''}</p>` : ''}
       <div class="buy">${a.files.map((f) => `<a class="get" href="${url(a, f)}"><b>${t.get}${f.os ? ` <bdi>${f.os}</bdi>` : ''}</b> <span>${size(f.bytes)}</span></a>`).join('')}</div>
